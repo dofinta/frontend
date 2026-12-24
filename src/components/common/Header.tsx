@@ -20,14 +20,58 @@ export const navItems = [
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string | null>("top");
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const navigate = useNavigate();
+
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 20);
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
+
+  useEffect(() => {
+    if (pathname !== "/") {
+      setActiveSection(null);
+      return;
+    }
+
+    let frame = 0;
+    const updateActiveSection = () => {
+      frame = 0;
+      const sections = navItems
+        .map((item) => document.getElementById(item.hash))
+        .filter((section): section is HTMLElement => section !== null);
+      const atPageBottom =
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+      const current = atPageBottom
+        ? sections.at(-1)
+        : sections
+            .filter((section) => section.getBoundingClientRect().top <= window.innerHeight * 0.35)
+            .at(-1);
+
+      if (current) {
+        setActiveSection((active) => (active === current.id ? active : current.id));
+      }
+    };
+    const onScroll = () => {
+      if (!frame) {
+        frame = window.requestAnimationFrame(updateActiveSection);
+      }
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) {
+        window.cancelAnimationFrame(frame);
+      }
+    };
+  }, [pathname]);
 
   useEffect(() => {
     if (pathname === "/") {
@@ -60,7 +104,12 @@ export function Header() {
               key={n.hash}
               to="/"
               onClick={(event) => handleSectionNav(event, n.hash)}
-              className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-primary-glow"
+              aria-current={activeSection === n.hash ? "location" : undefined}
+              className={`border-b-2 pb-1 text-xs font-semibold uppercase tracking-[0.2em] transition-colors hover:text-primary-glow ${
+                activeSection === n.hash
+                  ? "border-primary-glow text-primary-glow"
+                  : "border-transparent text-muted-foreground"
+              }`}
             >
               {n.label}
             </Link>
@@ -96,7 +145,12 @@ export function Header() {
                   key={n.hash}
                   to="/"
                   onClick={(event) => handleSectionNav(event, n.hash)}
-                  className="border-b border-border py-3 text-sm font-semibold uppercase tracking-[0.2em] text-foreground"
+                  aria-current={activeSection === n.hash ? "location" : undefined}
+                  className={`border-b border-border border-l-2 py-3 text-sm font-semibold uppercase tracking-[0.2em] ${
+                    activeSection === n.hash
+                      ? "border-l-primary-glow bg-primary/5 pl-3 text-primary-glow"
+                      : "border-l-transparent text-foreground"
+                  }`}
                 >
                   {n.label}
                 </Link>
