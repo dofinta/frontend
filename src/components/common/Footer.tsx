@@ -1,5 +1,5 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { Globe, Linkedin, Mail, MapPin, Phone, Twitter } from "lucide-react";
+import { Globe, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import type { MouseEvent as ReactMouseEvent } from "react";
 import { requestSectionScroll, scrollToSection } from "@/lib/scrollToSection";
 import { Logo } from "./Logo";
@@ -29,15 +29,38 @@ export function Footer() {
             visibility into capabilities, gaps and development.
           </p>
           <div className="mt-5 flex gap-3">
-            {[Linkedin, Twitter].map((I, i) => (
-              <span
-                key={i}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground"
-                aria-label="Social link coming soon"
-              >
-                <I className="h-4 w-4" />
-              </span>
-            ))}
+            <a
+              href="https://www.linkedin.com/company/dofinta/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Dofinta on LinkedIn"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:text-primary-glow"
+            >
+              <Linkedin className="h-4 w-4" aria-hidden />
+            </a>
+            <a
+              href="https://www.crunchbase.com/organization/dofinta"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Dofinta on Crunchbase"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:text-primary-glow"
+            >
+              <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden>
+                <path
+                  fill="currentColor"
+                  d="M21.6 0H2.4A2.41 2.41 0 0 0 0 2.4v19.2A2.41 2.41 0 0 0 2.4 24h19.2a2.41 2.41 0 0 0 2.4-2.4V2.4A2.41 2.41 0 0 0 21.6 0ZM7.045 14.465A2.11 2.11 0 0 0 9.84 13.42h1.66a3.69 3.69 0 1 1 0-1.75H9.84a2.11 2.11 0 1 0-2.795 2.795Zm11.345.845a3.55 3.55 0 0 1-1.06.63 3.68 3.68 0 0 1-3.39-.38v.38h-1.51V5.37h1.5v4.11a3.74 3.74 0 0 1 1.8-.63H16a3.67 3.67 0 0 1 2.39 6.46Zm-.223-2.766a2.104 2.104 0 1 1-4.207 0 2.104 2.104 0 0 1 4.207 0Z"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://www.f6s.com/dofinta"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Dofinta on F6S"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-border font-display text-xs font-bold tracking-tight text-muted-foreground transition-colors hover:text-primary-glow"
+            >
+              F6S
+            </a>
           </div>
         </div>
         <div>

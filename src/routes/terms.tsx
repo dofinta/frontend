@@ -10,7 +10,21 @@ export const Route = createFileRoute("/terms")({
         name: "description",
         content: "Terms and Conditions governing use of the Dofinta website.",
       },
+      { property: "og:title", content: "Terms and Conditions — Dofinta" },
+      {
+        property: "og:description",
+        content: "Terms and Conditions governing use of the Dofinta website.",
+      },
+      { property: "og:url", content: "https://dofinta.net/terms" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: "Terms and Conditions — Dofinta" },
+      {
+        name: "twitter:description",
+        content: "Terms and Conditions governing use of the Dofinta website.",
+      },
     ],
+    links: [{ rel: "canonical", href: "https://dofinta.net/terms" }],
   }),
   component: TermsAndConditions,
 });
