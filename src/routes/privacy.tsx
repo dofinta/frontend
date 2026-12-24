@@ -10,7 +10,21 @@ export const Route = createFileRoute("/privacy")({
         name: "description",
         content: "Privacy Policy describing how information is collected and used.",
       },
+      { property: "og:title", content: "Privacy Policy — Dofinta" },
+      {
+        property: "og:description",
+        content: "Privacy Policy describing how information is collected and used.",
+      },
+      { property: "og:url", content: "https://dofinta.net/privacy" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: "Privacy Policy — Dofinta" },
+      {
+        name: "twitter:description",
+        content: "Privacy Policy describing how information is collected and used.",
+      },
     ],
+    links: [{ rel: "canonical", href: "https://dofinta.net/privacy" }],
   }),
   component: PrivacyPolicy,
 });
