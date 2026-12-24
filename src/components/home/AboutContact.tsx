@@ -76,11 +76,11 @@ const contactItems: {
     values: [
       {
         value: "Sri Lanka office — Dofinta PVT LTD, No 110, High Level Rd, Nugegoda",
-        href: null,
+        href: "https://www.google.com/maps/search/?api=1&query=No+110%2C+High+Level+Rd%2C+Nugegoda%2C+Sri+Lanka",
       },
       {
         value: "USA office — Dofinta LLC, 822 E. 20th St, Los Angeles, CA 90011",
-        href: "https://www.google.com/search?kgmid=%2Fg%2F1x6q20d5",
+        href: "https://www.google.com/maps/search/?api=1&query=822+E.+20th+St%2C+Los+Angeles%2C+CA+90011%2C+USA",
       },
     ],
   },
@@ -128,6 +128,8 @@ export function Contact() {
                           <a
                             key={v.value}
                             href={v.href}
+                            target={c.label === "Offices" ? "_blank" : undefined}
+                            rel={c.label === "Offices" ? "noopener noreferrer" : undefined}
                             className="block font-medium text-foreground hover:text-primary-glow"
                           >
                             {v.value}

@@ -95,7 +95,14 @@ export function Footer() {
               <span>
                 <strong className="font-semibold text-foreground">Dofinta PVT LTD</strong>
                 <br />
-                No 110, High Level Rd, Nugegoda, Sri Lanka
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=No+110%2C+High+Level+Rd%2C+Nugegoda%2C+Sri+Lanka"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-primary-glow"
+                >
+                  No 110, High Level Rd, Nugegoda, Sri Lanka
+                </a>
               </span>
             </li>
             <li className="flex items-start gap-2">
@@ -104,7 +111,9 @@ export function Footer() {
                 <strong className="font-semibold text-foreground">Dofinta LLC</strong>
                 <br />
                 <a
-                  href="https://www.google.com/search?kgmid=%2Fg%2F1x6q20d5"
+                  href="https://www.google.com/maps/search/?api=1&query=822+E.+20th+St%2C+Los+Angeles%2C+CA+90011%2C+USA"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="hover:text-primary-glow"
                 >
                   822 E. 20th St, Los Angeles, CA 90011, USA
