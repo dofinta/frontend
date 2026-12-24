@@ -1,20 +1,26 @@
 ﻿import { Quote } from "lucide-react";
+import arunKumarImage from "../../assets/Arun Kumar.png";
+import emilyJohnsonImage from "../../assets/Emily Johnson.png";
+import nadiaRahmanImage from "../../assets/Nadia Rahman.png";
 import { Reveal, SectionHeading, SlideFrame } from "../common/Reveal";
 
 const testimonials = [
   {
+    image: nadiaRahmanImage,
     quote:
       "Dofinta gave us a clear view of the skills we actually have across teams. Planning development conversations became much more grounded.",
     name: "Nadia Rahman",
     role: "HR Director, Regional Services Group",
   },
   {
+    image: arunKumarImage,
     quote:
       "The gap analysis made role readiness visible for the first time. We can now prioritize training based on real capability needs instead of assumptions.",
     name: "Arun Kumar",
     role: "Operations Manager, Manufacturing Firm",
   },
   {
+    image: emilyJohnsonImage,
     quote:
       "Having profiles, role requirements, and development plans in one place has helped our managers make better talent decisions with confidence.",
     name: "Emily Johnson",
@@ -41,13 +47,21 @@ export function Testimonials() {
                 <blockquote className="mt-5 flex-1 text-sm leading-relaxed text-foreground/90">
                   "{t.quote}"
                 </blockquote>
-                <figcaption className="mt-6 border-t border-border pt-5">
-                  <p className="font-display text-lg font-semibold uppercase tracking-wide text-primary-glow">
-                    {t.name}
-                  </p>
-                  <p className="mt-1 text-xs uppercase tracking-[0.12em] text-muted-foreground">
-                    {t.role}
-                  </p>
+                <figcaption className="mt-6 flex items-center gap-4 border-t border-border pt-5">
+                  <img
+                    src={t.image}
+                    alt=""
+                    aria-hidden
+                    className="h-12 w-12 shrink-0 rounded-full object-cover object-top"
+                  />
+                  <div>
+                    <p className="font-display text-lg font-semibold uppercase tracking-wide text-primary-glow">
+                      {t.name}
+                    </p>
+                    <p className="mt-1 text-xs uppercase tracking-[0.12em] text-muted-foreground">
+                      {t.role}
+                    </p>
+                  </div>
                 </figcaption>
               </figure>
             </Reveal>
