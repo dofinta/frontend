@@ -1,5 +1,5 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { Globe, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { Facebook, Globe, Linkedin, Mail, MapPin, Phone, Youtube } from "lucide-react";
 import type { MouseEvent as ReactMouseEvent } from "react";
 import { requestSectionScroll, scrollToSection } from "@/lib/scrollToSection";
 import { Logo } from "./Logo";
@@ -28,7 +28,7 @@ export function Footer() {
             Workforce skills management and talent intelligence — giving organizations clear
             visibility into capabilities, gaps and development.
           </p>
-          <div className="mt-5 flex gap-3">
+          <div className="mt-5 flex flex-wrap gap-3">
             <a
               href="https://www.linkedin.com/company/dofinta/"
               target="_blank"
@@ -37,6 +37,38 @@ export function Footer() {
               className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:text-primary-glow"
             >
               <Linkedin className="h-4 w-4" aria-hidden />
+            </a>
+            <a
+              href="https://www.facebook.com/Dofinta0/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Dofinta on Facebook"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:text-primary-glow"
+            >
+              <Facebook className="h-4 w-4" aria-hidden />
+            </a>
+            <a
+              href="https://www.youtube.com/@Dofinta0"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Dofinta on YouTube"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:text-primary-glow"
+            >
+              <Youtube className="h-4 w-4" aria-hidden />
+            </a>
+            <a
+              href="https://www.pinterest.com/Dofinta0/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Dofinta on Pinterest"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:text-primary-glow"
+            >
+              <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden>
+                <path
+                  fill="currentColor"
+                  d="M12.04 0C5.4 0 .04 5.36.04 12c0 5.08 3.16 9.42 7.62 11.18-.1-.95-.2-2.41.04-3.45.22-.95 1.42-6.03 1.42-6.03s-.36-.72-.36-1.79c0-1.68.97-2.93 2.18-2.93 1.03 0 1.53.77 1.53 1.7 0 1.03-.66 2.58-1 4.01-.28 1.2.6 2.17 1.78 2.17 2.14 0 3.78-2.25 3.78-5.5 0-2.88-2.07-4.89-5.02-4.89-3.42 0-5.43 2.56-5.43 5.21 0 1.03.4 2.14.9 2.74.1.12.11.23.08.35l-.34 1.36c-.05.22-.18.27-.41.16-1.54-.72-2.5-2.97-2.5-4.78 0-3.89 2.83-7.46 8.15-7.46 4.28 0 7.61 3.05 7.61 7.13 0 4.25-2.68 7.67-6.4 7.67-1.25 0-2.43-.65-2.83-1.41l-.77 2.94c-.28 1.07-1.03 2.41-1.53 3.23 1.15.36 2.37.55 3.64.55 6.63 0 12-5.36 12-12S18.67 0 12.04 0Z"
+                />
+              </svg>
             </a>
             <a
               href="https://www.crunchbase.com/organization/dofinta"
